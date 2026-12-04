@@ -1,0 +1,3 @@
+Pos	Neg	Text
+3	-4	Ndino da iwe asi venga iripo zvenyika.
+4	-3	Ndino chokwadi rudo iwe asi venga tonhora chando sisi.

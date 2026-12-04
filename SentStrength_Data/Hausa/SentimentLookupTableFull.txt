@@ -1,0 +1,55 @@
+allah	3	God
+ba	-2	no
+bad	-3	
+balaifi	2	it is ok
+bamayi	-2	we don’t support
+banaso	-3	I don’t like
+banayi	-2	I don’t support
+barazana	-4	Threat, empty show
+barna	-3	mischief 
+bata	-2	lost 
+dare	1	night 
+faadi	1	wide
+fada	-3	fight 
+gani	2	see
+gaskiya	3	TRUE
+hakuri	2	patience  
+inaso	2	I like, I want 
+inayi	2	I support, I do
+kamar	1	similar, like
+karya	-4	lie 
+ki	-4	
+kyau	4	beauty 
+magana	1	statement
+maimaitawa	1	repeat 
+nagode	2	thank you
+nayarda	3	I agree
+rahama	2	mercy
+rai	1	soul
+rami	1	hole
+rana	1	sun,day
+rashi	-2	absent, missed, poverty 
+rayiwa	1	life
+saa	3	good luck
+sabani	-3	disagreement, contradiction 
+sabunta	1	renew
+samari	1	youth
+sanyi	-3	
+so	3	love, like
+son	4	
+staro	1	security
+taimaka	2	help
+taimako	2	help
+talauci	-3	poverty
+tausayi	2	pity
+tsari	1	system
+tsoho	1	old
+wannan	1	this 
+yarda	2	agree
+yayi	3	that is good
+yi	1	do
+zagi	-3	curse 
+zalunci	-4	Cruelty, unkindness, 
+zargi	-3	blame
+zato	-3	suspicion
+zuciya	2	earth

@@ -1,0 +1,5 @@
+﻿bad	-3 
+son	4 
+ƙi	-4 
+kamar	3 
+sanyi	-3

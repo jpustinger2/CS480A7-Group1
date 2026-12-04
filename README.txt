@@ -2,6 +2,8 @@ Replication Package contains:
   - mine_raw_data.py (code to retrieve the data in Python)
   - filter_data.py (code to filter and clean the data in Python)
   - analyze_data.py (code to construct derived variables and the final dataset in Python)
+  - SentiStrength_Data (required lexicon folder for SentiStrength sentiment analysis)
+  - SentiStrength.jar (java executable version of SentiStrength)
   - official_raw_data.csv (raw data)
   - official_raw_comments.csv (raw data)
   - official_filtered_data.csv (intermediate filtering step, not required but included for context)
@@ -52,6 +54,8 @@ How to run the data pipeline: Clone the repo first (either local or remote), the
   - Once filtered, the results will be written to --out and --comments-out
  analyze_data.py:
   - Ensure filter_data.py has ran correctly, and both output csv's are in the same directory as analyze_data.py
+  - Requires Java and the SentiStrength Python wrapper: pip install sentistrength pandas
+    * The wrapper calls SentiStrength.jar, which is not included in the pip package. SentiStrength.jar and the language data folder (SentStrength_Data) are included in this repository; analyze_data.py uses them automatically (English lexicon), so keep them in the same directory as analyze_data.py
   - Run in terminal: python analyze_data.py
     * Optional Args:
     * --data <val>: Name of data input file, should end in .csv (default is "filtered_data.csv")
@@ -64,7 +68,8 @@ How to run the data pipeline: Clone the repo first (either local or remote), the
     * Buzzword definitions: the positive and negative keyword lists are defined at the top of analyze_data.py. Matches are whole-phrase and case-insensitive, counted in the title and body (and in the comment text for PR's).
     * time_open is the amount of days from creation to closure (or to merge for merged PR's), written as a float with 2 decimal places.
     * num_comments is the GitHub comment count for issues, and the number of non-bot conversation comments for PR's
-    * The dataset contains these fields: number, record_type, status, time_open, num_assignees, num_comments, total_reactions, positive_reactions, negative_reactions, positive_buzzwords, negative_buzzwords
+    * SE_Positive (1 to 5) and SE_Negative (-1 to -5) are SentiStrength's overall positive and negative scores. Issues are scored on title + body; PR's are scored on title + description + all non-bot PR comments combined into one text.
+    * The dataset contains these fields: number, record_type, status, time_open, num_assignees, num_comments, total_reactions, positive_reactions, negative_reactions, positive_buzzwords, negative_buzzwords, SE_Positive, SE_Negative
   - The final analysis ready dataset will be written to --out
 
 Milestones

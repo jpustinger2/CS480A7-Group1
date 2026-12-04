@@ -1,0 +1,4 @@
+Pos	Neg	Text
+3	-4	Nakupenda lakini chuki ya hali ya hewa ya sasa ya kisiasa.
+4	-3	Mimi kwa kweli upendo wewe lakini chuki dada yako baridi.
+ 

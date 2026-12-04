@@ -1,0 +1,194 @@
+a bandiere spiegate	4
+a bell'agio	1
+a bizzeffe	3
+a bocca stretta	-2
+a botta calda	-2
+a braccio	1
+a briglia sciolta	2
+a bruciapelo	-1
+a cagione di	-1
+a caldo	1
+a capocchia	-3
+a casa del diavolo	-2
+a casa di dio	-2
+a casaccio	-3
+a caso	-2
+a catafascio	-4
+a cavalcioni	2
+a chiare lettere	1
+a chiare note	1
+a colpo d'occhio	1
+a colpo sicuro	2
+a conti fatti	1
+a crepapancia	2
+a crepapelle	2
+a cuor leggero	-1
+a cuore aperto	2
+a dispetto dei santi	1
+a dispetto di	1
+a gambe levate	1
+a gonfie vele	3
+a lettere di fuoco	1
+a macchia d'olio	1
+a macchia di leopardo	1
+a mala pena	-2
+a malincorpo	-3
+a malincuore	-3
+a man salva	1
+a manetta	2
+a mano a mano	1
+a mansalva	1
+a marce forzate	-1
+a marcia forzata	-1
+a menadito	2
+a miriadi	1
+a misura che	1
+a mucchi	1
+a muso duro	-2
+a naso	-1
+a occhi aperti	1
+a occhi chiusi	2
+a occhio	-1
+a occhio e croce	-1
+a ogni buon conto	1
+a ogni passo	-2
+a palate	1
+a pancia all'aria	2
+a pennello	2
+a pera	-2
+a perdifiato	1
+a pezzi e bocconi	-2
+a piacere	2
+a pioggia	2
+a prima giunta	1
+a pronta cassa	2
+a puntino	2
+a ragion veduta	1
+a rifascio	1
+a ritroso	1
+a rompicollo	1
+a rotoli	-3
+a rotta di collo	1
+a sbafo	-2
+a scanso di	-2
+a scapito di	-2
+a scatti	1
+a scialo	1
+a scrocco	-2
+a spilluzzico	-1
+a spizzichi	1
+a spizzico	1
+a squarciagola	-2
+a stecchetto	-3
+a stento	-2
+a s� stante	1
+a tastoni	-2
+a tu per tu	2
+a tutta	3
+a tutta birra	3
+a ufo	2
+a un dipresso	1
+a un passo	2
+a un pelo	2
+a uscio e bottega	1
+a vanvera	-2
+a vicenda	1
+ad occhi aperti	1
+ad occhi chiusi	2
+al pari di	1
+all'estremo	3
+all'impazzata	2
+all'impensata	1
+all'ingrosso	1
+all'insaputa	-2
+all'occasione	1
+alla bell'e meglio	-2
+alla bersagliera	2
+alla buon'ora	-2
+alla buona	-2
+alla chetichella	-2
+alla fin fine	1
+alla larga	-2
+alla lettera	1
+alla lunga	1
+alla pari	1
+alla peggio	1
+alla ribalta	3
+alla rinfusa	-2
+alla spicciolata	-2
+alla sprovvista	-2
+alla stregua di	-2
+alla svelta	-2
+alle prese con	1
+alle prime battute	1
+coi baffi	3
+come se non ci fosse un domani	4
+con le pive nel sacco	-3
+d'acchito	1
+da paura	4
+da urlo	4
+da vendere	2
+del pari	1
+del resto	1
+di botto	1
+di netto	-2
+di prima giunta	1
+di primo acchito	1
+di pubblica ragione	2
+di punto in bianco	1
+di rado	-2
+di riffa o di raffa	2
+di santa ragione	2
+di scatto	-1
+di sfuggita	-1
+di soppiatto	-1
+di sorpresa	1
+di sotecchi	-2
+di sottins�	-1
+di spinta o di sponte	-2
+di straforo	-2
+di volata	2
+fuori di sesto	-2
+fuori sesto	-2
+in ballo	-2
+in cagnesco	-3
+in erba	2
+in fatto di	1
+in fin dei conti	1
+in fretta e furia	-2
+in merda	-4
+in panciolle	-1
+in quanto a	1
+in quanto che	1
+in quattro gatti	-3
+in sesto	2
+in un battibaleno	2
+in un botto	2
+in un modo o nell'altro	2
+l� per l�	1
+non di rado	1
+non foss'altro	1
+pari pari	1
+per altro	1
+per caso	1
+per dispetto	-3
+per filo e per segno  	-1
+per giunta	-1
+per il rotto della cuffia	-3
+per miracolo	-2
+per monti e per valli	1
+per un pelo	-2
+per via di	-1
+pi� che altro	1
+quanto a	1
+ragion per cui	1
+se non altro	-1
+senz'altro	2
+senza indugi*	1
+senza un domani	4
+sotto banco	-3
+sotto la suola delle scarpe	-2
+sul fatto	-2
+sul pi� bello	2
+tra l'altro	1
+tutt'a un botto	1

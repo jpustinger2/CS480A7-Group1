@@ -1,0 +1,14 @@
+﻿abin mamaki	5	wonderful
+ba kyau	-4	bad   
+bakkin ciki	-4	unhappy
+baku so ba	-3	
+ban yardaba	-2	I do not agree 
+da kyau	4	Good 
+dai dai	4	Good 
+farin ciki	5	overjoyed
+ina son	4	
+ki jinin	-4	
+mafi kyau	4	excellent
+mai kyau	3	
+na gari	5	superb
+
