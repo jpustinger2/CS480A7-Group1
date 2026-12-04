@@ -1,0 +1,7 @@
+baik	3
+buruk	-3
+cinta	4
+benci	-4
+dingin	-3
+seperti	3
+mencintaimu	4

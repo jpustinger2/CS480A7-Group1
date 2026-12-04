@@ -1,0 +1,21 @@
+German version of Lexica for SentiStrength 
+----
+compiled by Hannes Pirker (OFAI) Sep. 2011
+
+
+The "special" files like Booster, Negator etc. were carefully compiled
+manually.
+
+The EmotionLookupTable is based on the EmotionDictionary for English
+(approx. February 2011) which was supplied with G.Paltoglous
+Lexicon-Based-Classifier.  The English basis mainly comprised entries
+derived from LIWC. This lexicon was then translated using
+GoogleTranslate. The results underwent manual checking, correcting,
+editing and adding of new words 'on the fly'.  
+
+The emotional weights for the German words where usually copied from
+their English counterparts, or manually set using the author's
+'intuition'. I.e. no automatic adaptation/correction of emotion weights
+has been performed on this lexicon so far!
+
+ 

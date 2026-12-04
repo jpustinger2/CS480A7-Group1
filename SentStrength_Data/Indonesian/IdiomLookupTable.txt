@@ -1,0 +1,3 @@
+tidak suka	-3
+saya suka	4 
+Aku benci	-4

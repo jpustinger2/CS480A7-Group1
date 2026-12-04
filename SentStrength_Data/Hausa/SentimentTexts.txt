@@ -1,0 +1,3 @@
+﻿Pos	Neg	Text
+3	-4	Ina son ki amma ki jinin na yanzu siyasa sauyin yanayi.
+4	-3	Na gaske son ka amma baku so ba your sanyi ya.

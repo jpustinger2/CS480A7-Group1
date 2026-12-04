@@ -1,0 +1,7 @@
+chando	-3
+naka	3
+ipa	-3
+rudo	4
+venga	-4
+farira	3
+venga	-3

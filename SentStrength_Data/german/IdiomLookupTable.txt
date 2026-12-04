@@ -1,0 +1,21 @@
+﻿besten dank	2
+das gefällt mir	2
+er mag	2
+gut ist	2
+herzliche grüße	2
+ich mag	2
+mach dir keine sorgen	2
+sie mag	2
+um ehrlich zu sein	-2
+vielen dank	2
+was gibt's	2
+
+was gibt es	2
+
+was gibts	2
+wie geht es dir	2
+wie geht es ihnen	2
+
+wie geht's dir	2
+
+wie geht's Ihnen	2	[mostly not used]

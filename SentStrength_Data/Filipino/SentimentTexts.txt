@@ -1,0 +1,3 @@
+Pos	Neg	Text
+3	-4	Mahal kita pero ayaw mo sa kasalukuyang pampulitika klima.
+4	-3	Talaga Mahal kita ngunit hindi gusto ang iyong malamig kapatid na babae.

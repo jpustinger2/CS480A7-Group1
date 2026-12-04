@@ -1,0 +1,3 @@
+﻿Pos	Neg	Text
+3	-4	Wǒ ài nǐ, dàn wǒ bù xǐhuān dāngqián de zhèngzhì qìhòu.
+4	-3	Wǒ zhēn de hěn ài nǐ, dàn bù xǐhuān nǐ de gǎnmào mèimei.

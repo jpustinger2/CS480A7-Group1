@@ -1,0 +1,57 @@
+hillittömän hauska	4
+korkea status	3
+törkeän hyvä	3
+ilo ja kunnia	3
+paras mahdollinen	3
+sydäntä lämmittävä*	3
+ant* anteeksi	2
+tuoda vaihtelua	2
+toi vaihtelua	2
+ratkais* pulma*	2
+onnistu* saamaan	2
+tunteisiin vetoava	2
+arvossa pidet*	2
+ylitin itseni	2
+ylitti itsensä	2
+vitun siisti	2
+tehdä vaikutus	2
+teki vaikutuksen	2
+pelko pois	1
+ole huoleti	1
+kuinka voit	1
+ei paha 1
+viisaat päänsä yhteen -1
+ei toimi	-1
+vähemmän tärkeä	-1
+ei houkutteleva	-2
+huono onni	-2
+antaa potkut	-2
+anto* potkut	-2
+jäädä paha maku	-3
+en voi sietää	-2
+ei voi sietää	-2
+emme voi sietää	-2
+joutu* luopumaan	-2
+jä* vaille	-2
+tehdä pilkkaa	-2
+teki pilkkaa	-2
+jätt* hunnigolle	-2
+pan* viralta	-3
+kiemur* häpeästä	-3
+olla surkea	-3
+on surkea	-3
+hyh hemmet*	-3
+hyi hemmet*	-3
+todella syvältä	-3
+sika huono	-3
+outo tyyppi	-3
+törkeän huono	-3
+arvostella ankarasti -3
+arvosteli ankarasti -3
+arvostelivat ankarasti -3
+kuolemaan johtanut	-3
+täysin perseestä	-4
+vitun pelle	-4
+kihis* kiukus*	-4
+surun murtam*	-4
+lopen kyllästyn*	-4

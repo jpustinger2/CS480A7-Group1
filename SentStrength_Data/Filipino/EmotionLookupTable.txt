@@ -1,0 +1,6 @@
+magandang	3 
+masamang	-3 
+pag-ibig	4 
+pagkamuhi	-4 
+malamig	-3
+mahal	3

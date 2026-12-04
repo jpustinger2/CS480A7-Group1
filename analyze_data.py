@@ -1,7 +1,14 @@
 import argparse
 import csv
+import os
 import re
+import sys
 from datetime import datetime
+
+try:
+    from sentistrength import PySentiStr  # type: ignore[import-not-found]
+except ModuleNotFoundError as exc:
+    sys.exit("Missing dependency 'sentistrength', run pip install sentistrength pandas")
 
 csv.field_size_limit(10**9)
 
@@ -72,7 +79,14 @@ COLUMNS = [
     "negative_reactions",
     "positive_buzzwords",
     "negative_buzzwords",
+    "SE_Positive",
+    "SE_Negative",
 ]
+
+SENTI_BATCH_SIZE = 250
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SENTI_JAR = os.path.join(SCRIPT_DIR, "SentiStrength.jar")
+SENTI_DATA = os.path.join(SCRIPT_DIR, "SentStrength_Data", "English")
 
 
 def buildPattern(terms):
@@ -114,6 +128,7 @@ def formatTimespan(span):
 
 def readComments(comments):
     stats = {}
+    texts = {}
     total = 0
 
     print(f"Reading PR comments from {comments} ")
@@ -138,13 +153,15 @@ def readComments(comments):
             pr["negative_reactions"] += reactNegative
             pr["positive_buzzwords"] += wordsPositive
             pr["negative_buzzwords"] += wordsNegative
+            texts.setdefault(row["pr_number"].strip(), []).append(row["body"])
 
     print(f"Read {total} comments on {len(stats)} PR's")
-    return stats
+    return stats, texts
 
 
-def buildRecords(data, commentStats):
+def buildRecords(data, commentStats, commentTexts):
     records = []
+    sentiTexts = []
     counts = {"issue": 0, "pr": 0}
 
     print(f"Building records from {data} ")
@@ -154,7 +171,8 @@ def buildRecords(data, commentStats):
         for row in reader:
             counts[row["record_type"]] += 1
             reactTotal, reactPositive, reactNegative = countReactions(row)
-            wordsPositive, wordsNegative = countWords(f"{row['title']}\n{row['body']}")
+            text = f"{row['title']}\n{row['body']}"
+            wordsPositive, wordsNegative = countWords(text)
             record = {
                 "number": row["number"],
                 "record_type": row["record_type"],
@@ -174,10 +192,47 @@ def buildRecords(data, commentStats):
                 for key in ["total_reactions", "positive_reactions", "negative_reactions",
                             "positive_buzzwords", "negative_buzzwords"]:
                     record[key] += pr.get(key, 0)
+                text = " ".join([text] + commentTexts.get(row["number"].strip(), []))
             records.append(record)
+            sentiTexts.append(text)
 
     print(f"Built {counts['issue']} issue records, {counts['pr']} PR records")
-    return records
+    return records, sentiTexts
+
+
+def cleanForSenti(text):
+    # SentiStrength reads one text per line, so collapse all whitespace; blank text scores neutral (1, -1)
+    text = " ".join(text.replace("\0", " ").split())
+    return text if text else "."
+
+
+def validScores(scores, expected):
+    return len(scores) == expected and all(1 <= p <= 5 and -5 <= n <= -1 for p, n in scores)
+
+
+def scoreSentiment(texts, jar, langFolder):
+    senti = PySentiStr()
+    senti.setSentiStrengthPath(jar)
+    senti.setSentiStrengthLanguageFolderPath(langFolder)
+
+    cleaned = [cleanForSenti(t) for t in texts]
+    results = []
+
+    print(f"Scoring {len(cleaned)} records with SentiStrength")
+
+    for start in range(0, len(cleaned), SENTI_BATCH_SIZE):
+        batch = cleaned[start:start + SENTI_BATCH_SIZE]
+        try:
+            scores = senti.getSentiment(batch, score="dual")
+        except Exception:
+            scores = []
+        if not validScores(scores, len(batch)):
+            # Batched output could not be parsed reliably (e.g. Windows line endings), so score one at a time
+            scores = [senti.getSentiment([t], score="dual")[0] for t in batch]
+        results.extend(scores)
+        print(f"  Scored {len(results)}/{len(cleaned)}")
+
+    return results
 
 
 def writeOutput(records, out):
@@ -196,8 +251,12 @@ def main():
     ap.add_argument("--out", default="analysis_dataset.csv", help="Name of output file, should end in .csv")
     a = ap.parse_args()
 
-    commentStats = readComments(a.comments)
-    records = buildRecords(a.data, commentStats)
+    commentStats, commentTexts = readComments(a.comments)
+    records, sentiTexts = buildRecords(a.data, commentStats, commentTexts)
+    scores = scoreSentiment(sentiTexts, SENTI_JAR, SENTI_DATA)
+    for record, (positive, negative) in zip(records, scores):
+        record["SE_Positive"] = positive
+        record["SE_Negative"] = negative
     writeOutput(records, a.out)
 
 
