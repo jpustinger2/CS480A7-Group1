@@ -7,6 +7,11 @@ Replication Package contains:
   - official_filtered_data.csv (intermediate filtering step, not required but included for context)
   - official_filtered_comments.csv (intermediate filtering step, not required but included for context)
   - official_analysis_dataset.csv (final analysis ready dataset)
+  - Delivery 2 code: prepare_text.py (shared text cleaning and sentence splitting), split_sentences.py,
+    sentistrength_to_labels.py, label_records.py, draw_sample.py
+  - Delivery 2 data: analysis_dataset_sentistrength_se.csv, sample_key.csv, labeling_sheet_blank.xlsx,
+    final_labeling_sheet.xlsx, codebook.md, sentences.tsv, sentence_labels.csv, sentences_index.csv
+    (what each one is: see "Delivery 2 files" at the bottom)
 
 Data collected on: October 9, 2026 (final mining run). Re-running later may give slightly different results.
 
@@ -74,4 +79,37 @@ Milestones
      * After Bot Comment Exclusions: 190,685 Records (16,354 Issues, 51,438 PR's, 122,893 PR Comments), -21,831 from previous total
      * After Documentation Label Exclusions: 15,247 Records (422 Issues, 3,318 PR's, 11,507 PR Comments), -175,438 from previous total
   - Final Observations (analyze_data.py): 3,740 Records (422 Issues, 3,318 PR's, data from PR comments condensed into PR variables), -11,507 from previous total
-    
+
+DELIVERY 2
+
+Validation sample N: 120 (30 records from each SentiStrength-SE class: positive, negative, mixed, neutral)
+Observations used in the analysis N: 3,740 (422 issues, 3,318 pull requests)
+
+The 120 validation records are part of a 180-record sample that three team members labeled by hand
+(the other 60 are extra negative or mixed records, added to study causes of dissatisfaction).
+
+How the sentiment labels and the sample were made
+  We used SentiStrength-SE v1.5 (https://laser.cs.uno.edu/Projects/Projects.html) with its default settings.
+  The jar is not included because it is academic use only. Download it from the authors.
+  Put all files in one folder.
+  1. python3 split_sentences.py --data official_filtered_data.csv --comments official_filtered_comments.csv --analysis official_analysis_dataset.csv
+     (writes sentences_input.csv and sentences_index.csv)
+  2. Make sentences.tsv: each line of sentences_input.csv as line number, tab, sentence.
+  3. Run SentiStrength-SE on sentences.tsv: Input > "Classify column n in file and save column n and column m to new file", with 2,1. Save the result as scores.txt. (We automated this one click with a small Java script, which is not included.)
+  4. python3 sentistrength_to_labels.py --scores scores.txt --output sentence_labels.csv
+  5. python3 label_records.py --index sentences_index.csv --predictions sentence_labels.csv --analysis official_analysis_dataset.csv --output analysis_dataset_sentistrength_se.csv
+  6. python3 draw_sample.py --data official_filtered_data.csv --comments official_filtered_comments.csv --analysis analysis_dataset_sentistrength_se.csv
+  No jar? Start at step 5 with the included sentence_labels.csv and sentences_index.csv.
+
+  Rules: a sentence is positive if its positive strength is larger than its negative strength, negative if
+  the negative strength is larger, neutral if its equal. A record is positive or negative if it only has sentences
+  of that kind, mixed if it has both, neutral if neither.
+
+Delivery 2 files
+  analysis_dataset_sentistrength_se.csv  the 3,740 records with SentiStrength-SE labels
+  sample_key.csv                         which records are in the validation sample, and the tool labels
+  labeling_sheet_blank.xlsx              the blind sheet the labelers saw (made by draw_sample.py)
+  final_labeling_sheet.xlsx              coded sample: each labeler's original labels, the final labels and
+                                         cause codes, and the counts behind the figures
+  codebook.md                            cause categories and the rule for final labels
+  sentences.tsv, sentence_labels.csv, sentences_index.csv   sentence-level files for the steps above
